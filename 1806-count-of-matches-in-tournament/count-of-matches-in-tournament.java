@@ -1,5 +1,15 @@
 class Solution {
     public int numberOfMatches(int n) {
-        return n-1;
+        int matchs = 0;
+        while (n != 1){
+         if (n % 2 == 0){
+            matchs += n/2;
+            n = n/2;
+         } else{
+            matchs += (n-1)/2;
+            n = (n-1)/2+1;
+         }
+        }
+        return matchs;
     }
 }
