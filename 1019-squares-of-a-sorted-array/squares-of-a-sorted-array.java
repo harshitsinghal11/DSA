@@ -1,13 +1,19 @@
 class Solution {
     public int[] sortedSquares(int[] nums) {
         int n = nums.length;
-        int sq = 0;
         int[] result = new int[n];
-        for (int i = 0; i < n; i++){
-            sq = nums[i] * nums[i];
-            result[i] = sq;
+        int left = 0;
+        int right = n-1;
+
+        for (int i=n-1; i>=0; i--){
+            if (nums[left]*nums[left] < nums[right]*nums[right]){
+                result[i] = nums[right]*nums[right];
+                right--;
+            } else{
+                result[i] = nums[left]*nums[left];
+                left++;
+            }
         }
-        Arrays.sort(result);
         return result;
     }
 }
